@@ -48,7 +48,7 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x4, Length: 202, IsLast: true},
+				Type: 0x4, Length: 202, IsLast: true,
 				Body: &meta.VorbisComment{
 					Vendor: "reference libFLAC 1.2.1 20070917",
 					Tags: [][2]string{
@@ -93,7 +93,7 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x4, Length: 180, IsLast: true},
+				Type: 0x4, Length: 180, IsLast: true,
 				Body: &meta.VorbisComment{
 					Vendor: "reference libFLAC 1.2.1 20070917",
 					Tags: [][2]string{
@@ -139,8 +139,8 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x4, Length: 40, IsLast: true},
-				Body:   &meta.VorbisComment{Vendor: "reference libFLAC 1.2.1 20070917", Tags: nil},
+				Type: 0x4, Length: 40, IsLast: true,
+				Body: &meta.VorbisComment{Vendor: "reference libFLAC 1.2.1 20070917", Tags: nil},
 			},
 		},
 	},
@@ -176,7 +176,7 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x3, Length: 180, IsLast: false},
+				Type: 0x3, Length: 180, IsLast: false,
 				Body: &meta.SeekTable{
 					Points: []meta.SeekPoint{
 						{SampleNum: 0x0, Offset: 0x0, NSamples: 0x1200},
@@ -193,7 +193,7 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x5, Length: 540, IsLast: false},
+				Type: 0x5, Length: 540, IsLast: false,
 				Body: &meta.CueSheet{
 					MCN:            "1234567890123",
 					NLeadInSamples: 0x15888,
@@ -230,16 +230,16 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x1, Length: 4, IsLast: false},
-				Body:   nil,
+				Type: 0x1, Length: 4, IsLast: false,
+				Body: nil,
 			},
 			{
-				Header: meta.Header{Type: 0x2, Length: 4, IsLast: false},
-				Body:   &meta.Application{ID: 0x66616b65, Data: nil},
+				Type: 0x2, Length: 4, IsLast: false,
+				Body: &meta.Application{ID: 0x66616b65, Data: nil},
 			},
 			{
-				Header: meta.Header{Type: 0x1, Length: 3201, IsLast: true},
-				Body:   nil,
+				Type: 0x1, Length: 3201, IsLast: true,
+				Body: nil,
 			},
 		},
 	},
@@ -275,7 +275,7 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x3, Length: 180, IsLast: false},
+				Type: 0x3, Length: 180, IsLast: false,
 				Body: &meta.SeekTable{
 					Points: []meta.SeekPoint{
 						{SampleNum: 0x0, Offset: 0x0, NSamples: 0x1200},
@@ -292,7 +292,7 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x5, Length: 540, IsLast: false},
+				Type: 0x5, Length: 540, IsLast: false,
 				Body: &meta.CueSheet{
 					MCN:            "1234567890123",
 					NLeadInSamples: 0x15888,
@@ -329,7 +329,7 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x4, Length: 203, IsLast: false},
+				Type: 0x4, Length: 203, IsLast: false,
 				Body: &meta.VorbisComment{
 					Vendor: "reference libFLAC 1.1.3 20060805",
 					Tags: [][2]string{
@@ -343,8 +343,8 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x2, Length: 4, IsLast: true},
-				Body:   &meta.Application{ID: 0x66616b65, Data: nil},
+				Type: 0x2, Length: 4, IsLast: true,
+				Body: &meta.Application{ID: 0x66616b65, Data: nil},
 			},
 		},
 	},
@@ -380,7 +380,7 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x3, Length: 180, IsLast: false},
+				Type: 0x3, Length: 180, IsLast: false,
 				Body: &meta.SeekTable{
 					Points: []meta.SeekPoint{
 						{SampleNum: 0x0, Offset: 0x0, NSamples: 0x1200},
@@ -397,7 +397,7 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x5, Length: 540, IsLast: false},
+				Type: 0x5, Length: 540, IsLast: false,
 				Body: &meta.CueSheet{
 					MCN:            "1234567890123",
 					NLeadInSamples: 0x15888,
@@ -434,7 +434,7 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x4, Length: 203, IsLast: false},
+				Type: 0x4, Length: 203, IsLast: false,
 				Body: &meta.VorbisComment{
 					Vendor: "reference libFLAC 1.1.3 20060805",
 					Tags: [][2]string{
@@ -448,16 +448,16 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x2, Length: 4, IsLast: false},
-				Body:   &meta.Application{ID: 0x66616b65, Data: nil},
+				Type: 0x2, Length: 4, IsLast: false,
+				Body: &meta.Application{ID: 0x66616b65, Data: nil},
 			},
 			{
-				Header: meta.Header{Type: 0x7e, Length: 0, IsLast: false},
-				Body:   nil,
+				Type: 0x7e, Length: 0, IsLast: false,
+				Body: nil,
 			},
 			{
-				Header: meta.Header{Type: 0x1, Length: 3201, IsLast: true},
-				Body:   nil,
+				Type: 0x1, Length: 3201, IsLast: true,
+				Body: nil,
 			},
 		},
 	},
@@ -493,7 +493,7 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x3, Length: 180, IsLast: false},
+				Type: 0x3, Length: 180, IsLast: false,
 				Body: &meta.SeekTable{
 					Points: []meta.SeekPoint{
 						{SampleNum: 0x0, Offset: 0x0, NSamples: 0x1200},
@@ -510,7 +510,7 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x5, Length: 540, IsLast: false},
+				Type: 0x5, Length: 540, IsLast: false,
 				Body: &meta.CueSheet{
 					MCN:            "1234567890123",
 					NLeadInSamples: 0x15888,
@@ -547,7 +547,7 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x4, Length: 203, IsLast: false},
+				Type: 0x4, Length: 203, IsLast: false,
 				Body: &meta.VorbisComment{
 					Vendor: "reference libFLAC 1.1.3 20060805",
 					Tags: [][2]string{
@@ -561,16 +561,16 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x1, Length: 4, IsLast: false},
-				Body:   nil,
+				Type: 0x1, Length: 4, IsLast: false,
+				Body: nil,
 			},
 			{
-				Header: meta.Header{Type: 0x2, Length: 4, IsLast: false},
-				Body:   &meta.Application{ID: 0x66616b65, Data: nil},
+				Type: 0x2, Length: 4, IsLast: false,
+				Body: &meta.Application{ID: 0x66616b65, Data: nil},
 			},
 			{
-				Header: meta.Header{Type: 0x1, Length: 3201, IsLast: true},
-				Body:   nil,
+				Type: 0x1, Length: 3201, IsLast: true,
+				Body: nil,
 			},
 		},
 	},
@@ -606,7 +606,7 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x3, Length: 180, IsLast: false},
+				Type: 0x3, Length: 180, IsLast: false,
 				Body: &meta.SeekTable{
 					Points: []meta.SeekPoint{
 						{SampleNum: 0x0, Offset: 0x0, NSamples: 0x1200},
@@ -623,7 +623,7 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x4, Length: 203, IsLast: false},
+				Type: 0x4, Length: 203, IsLast: false,
 				Body: &meta.VorbisComment{
 					Vendor: "reference libFLAC 1.1.3 20060805",
 					Tags: [][2]string{
@@ -637,16 +637,16 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x2, Length: 4, IsLast: false},
-				Body:   &meta.Application{ID: 0x66616b65, Data: nil},
+				Type: 0x2, Length: 4, IsLast: false,
+				Body: &meta.Application{ID: 0x66616b65, Data: nil},
 			},
 			{
-				Header: meta.Header{Type: 0x7e, Length: 0, IsLast: false},
-				Body:   nil,
+				Type: 0x7e, Length: 0, IsLast: false,
+				Body: nil,
 			},
 			{
-				Header: meta.Header{Type: 0x1, Length: 3201, IsLast: true},
-				Body:   nil,
+				Type: 0x1, Length: 3201, IsLast: true,
+				Body: nil,
 			},
 		},
 	},
@@ -682,7 +682,7 @@ var golden = []struct {
 		},
 		blocks: []*meta.Block{
 			{
-				Header: meta.Header{Type: 0x4, Length: 203, IsLast: false},
+				Type: 0x4, Length: 203, IsLast: false,
 				Body: &meta.VorbisComment{
 					Vendor: "reference libFLAC 1.1.3 20060805",
 					Tags: [][2]string{
@@ -696,8 +696,8 @@ var golden = []struct {
 				},
 			},
 			{
-				Header: meta.Header{Type: 0x2, Length: 4, IsLast: true},
-				Body:   &meta.Application{ID: 0x66616b65, Data: nil},
+				Type: 0x2, Length: 4, IsLast: true,
+				Body: &meta.Application{ID: 0x66616b65, Data: nil},
 			},
 		},
 	},

@@ -51,17 +51,15 @@ func writeOne(path string, change func(f *frame.Frame)) (err error) {
 	}
 
 	f := &frame.Frame{
-		Header: frame.Header{
-			HasFixedBlockSize: true,
-			BlockSize:         16,
-			SampleRate:        44100,
-			Channels:          frame.ChannelsMono,
-			BitsPerSample:     16,
-		},
+		HasFixedBlockSize: true,
+		BlockSize:         16,
+		SampleRate:        44100,
+		Channels:          frame.ChannelsMono,
+		BitsPerSample:     16,
 		Subframes: []*frame.Subframe{{
-			SubHeader: frame.SubHeader{Pred: frame.PredVerbatim},
-			Samples:   samples,
-			NSamples:  16,
+			Pred:     frame.PredVerbatim,
+			Samples:  samples,
+			NSamples: 16,
 		}},
 	}
 

@@ -35,13 +35,11 @@ func encodeStereo32(t *testing.T, channels frame.Channels, left, right []int32) 
 	enc.EnablePredictionAnalysis(false)
 
 	f := &frame.Frame{
-		Header: frame.Header{
-			HasFixedBlockSize: true, BlockSize: uint16(n), SampleRate: 44100,
-			Channels: channels, BitsPerSample: 32,
-		},
+		HasFixedBlockSize: true, BlockSize: uint16(n), SampleRate: 44100,
+		Channels: channels, BitsPerSample: 32,
 		Subframes: []*frame.Subframe{
-			{SubHeader: frame.SubHeader{Pred: frame.PredVerbatim}, NSamples: n, Samples: left},
-			{SubHeader: frame.SubHeader{Pred: frame.PredVerbatim}, NSamples: n, Samples: right},
+			{Pred: frame.PredVerbatim, NSamples: n, Samples: left},
+			{Pred: frame.PredVerbatim, NSamples: n, Samples: right},
 		},
 	}
 
