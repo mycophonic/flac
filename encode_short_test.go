@@ -37,12 +37,10 @@ func writeOneBlock(t *testing.T, n, sizeMin, sizeMax uint16) string {
 	enc.EnablePredictionAnalysis(false)
 
 	f := &frame.Frame{
-		Header: frame.Header{
-			HasFixedBlockSize: true, BlockSize: n, SampleRate: 44100,
-			Channels: frame.ChannelsMono, BitsPerSample: 16,
-		},
+		HasFixedBlockSize: true, BlockSize: n, SampleRate: 44100,
+		Channels: frame.ChannelsMono, BitsPerSample: 16,
 		Subframes: []*frame.Subframe{{
-			SubHeader: frame.SubHeader{Pred: frame.PredVerbatim}, NSamples: int(n), Samples: make([]int32, n),
+			Pred: frame.PredVerbatim, NSamples: int(n), Samples: make([]int32, n),
 		}},
 	}
 

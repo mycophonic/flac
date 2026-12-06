@@ -27,14 +27,12 @@ func TestWriteFrame_RefusesOrderAboveBlockSize(t *testing.T) {
 	enc.EnablePredictionAnalysis(false)
 
 	f := &frame.Frame{
-		Header: frame.Header{
-			HasFixedBlockSize: true, BlockSize: 2, SampleRate: 44100,
-			Channels: frame.ChannelsMono, BitsPerSample: 16,
-		},
+		HasFixedBlockSize: true, BlockSize: 2, SampleRate: 44100,
+		Channels: frame.ChannelsMono, BitsPerSample: 16,
 		Subframes: []*frame.Subframe{{
-			SubHeader: frame.SubHeader{Pred: frame.PredFixed, Order: 4},
-			NSamples:  2,
-			Samples:   []int32{1, 2},
+			Pred: frame.PredFixed, Order: 4,
+			NSamples: 2,
+			Samples:  []int32{1, 2},
 		}},
 	}
 

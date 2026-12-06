@@ -60,17 +60,15 @@ func TestEncoderWritesEveryUncodedDepth(t *testing.T) {
 					subframes := make([]*frame.Subframe, channels)
 					for c := range subframes {
 						subframes[c] = &frame.Subframe{
-							SubHeader: frame.SubHeader{Pred: frame.PredVerbatim},
-							Samples:   append([]int32(nil), block[c]...),
-							NSamples:  blockSize,
+							Pred:     frame.PredVerbatim,
+							Samples:  append([]int32(nil), block[c]...),
+							NSamples: blockSize,
 						}
 					}
 
 					f := &frame.Frame{
-						Header: frame.Header{
-							HasFixedBlockSize: true, BlockSize: blockSize, SampleRate: 48000,
-							Channels: channelsFor(channels), BitsPerSample: uint8(bps),
-						},
+						HasFixedBlockSize: true, BlockSize: blockSize, SampleRate: 48000,
+						Channels: channelsFor(channels), BitsPerSample: uint8(bps),
 						Subframes: subframes,
 					}
 
@@ -139,12 +137,10 @@ func TestEncoderRefusesADepthOutsideTheFormat(t *testing.T) {
 		}
 
 		f := &frame.Frame{
-			Header: frame.Header{
-				HasFixedBlockSize: true, BlockSize: 16, SampleRate: 48000,
-				Channels: frame.ChannelsMono, BitsPerSample: uint8(bps),
-			},
+			HasFixedBlockSize: true, BlockSize: 16, SampleRate: 48000,
+			Channels: frame.ChannelsMono, BitsPerSample: uint8(bps),
 			Subframes: []*frame.Subframe{{
-				SubHeader: frame.SubHeader{Pred: frame.PredVerbatim}, NSamples: 16, Samples: make([]int32, 16),
+				Pred: frame.PredVerbatim, NSamples: 16, Samples: make([]int32, 16),
 			}},
 		}
 

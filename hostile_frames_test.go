@@ -262,9 +262,6 @@ func checkNamed(row string) string {
 	}
 }
 
-func u8(v uint8) *uint8    { return &v }
-func u16(v uint16) *uint16 { return &v }
-
 func TestHostileFramesAgainstTheReference(t *testing.T) {
 	t.Parallel()
 
@@ -320,8 +317,8 @@ func TestHostileFramesAgainstTheReference(t *testing.T) {
 		{"frame number of 7 bytes in a fixed-blocksize frame", func(h *hostileFrame) {
 			h.number = []byte{0xFE, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80}
 		}, true},
-		{"CRC-8 wrong", func(h *hostileFrame) { h.crc8 = u8(0x00) }, true},
-		{"CRC-16 wrong", func(h *hostileFrame) { h.crc16 = u16(0x1234) }, true},
+		{"CRC-8 wrong", func(h *hostileFrame) { h.crc8 = new(uint8(0x00)) }, true},
+		{"CRC-16 wrong", func(h *hostileFrame) { h.crc16 = new(uint16(0x1234)) }, true},
 		{"subframe padding bit set", func(h *hostileFrame) { h.subPad = 1 }, true},
 		{"subframe type 000010 (reserved)", func(h *hostileFrame) { h.subType = 2 }, true},
 		{"subframe type 001101 (fixed order 5, reserved)", func(h *hostileFrame) { h.subType = 13 }, true},

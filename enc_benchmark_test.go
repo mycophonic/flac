@@ -69,13 +69,11 @@ func BenchmarkEncodeSyntheticAudio(b *testing.B) {
 
 			// Create frame
 			f := &frame.Frame{
-				Header: frame.Header{
-					HasFixedBlockSize: true,
-					BlockSize:         uint16(blockSize),
-					SampleRate:        sampleRate,
-					Channels:          frame.ChannelsLR,
-					BitsPerSample:     bitsPerSample,
-				},
+				HasFixedBlockSize: true,
+				BlockSize:         uint16(blockSize),
+				SampleRate:        sampleRate,
+				Channels:          frame.ChannelsLR,
+				BitsPerSample:     bitsPerSample,
 			}
 
 			// Create subframes
@@ -89,9 +87,7 @@ func BenchmarkEncodeSyntheticAudio(b *testing.B) {
 
 				// Create verbatim subframe since we're just testing encoding speed
 				f.Subframes[channel] = &frame.Subframe{
-					SubHeader: frame.SubHeader{
-						Pred: frame.PredVerbatim,
-					},
+					Pred:     frame.PredVerbatim,
 					Samples:  channelSamples,
 					NSamples: blockSize,
 				}
