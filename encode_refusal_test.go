@@ -18,10 +18,8 @@ import (
 // mono16Frame is a 16-bit mono frame of 16 samples with the given subframe.
 func mono16Frame(sub frame.SubHeader, samples []int32) *frame.Frame {
 	return &frame.Frame{
-		Header: frame.Header{
-			HasFixedBlockSize: true, BlockSize: 16, SampleRate: 44100,
-			Channels: frame.ChannelsMono, BitsPerSample: 16,
-		},
+		HasFixedBlockSize: true, BlockSize: 16, SampleRate: 44100,
+		Channels: frame.ChannelsMono, BitsPerSample: 16,
 		Subframes: []*frame.Subframe{{SubHeader: sub, NSamples: 16, Samples: samples}},
 	}
 }

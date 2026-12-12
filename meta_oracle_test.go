@@ -160,8 +160,8 @@ func TestMetadataMatchesMetaflac(t *testing.T) {
 
 			// StreamInfo is the first block, kept apart by the parser.
 			first := &meta.Block{
-				Header: meta.Header{Type: meta.TypeStreamInfo, Length: 34, IsLast: len(stream.Blocks) == 0},
-				Body:   stream.Info,
+				Type: meta.TypeStreamInfo, Length: 34, IsLast: len(stream.Blocks) == 0,
+				Body: stream.Info,
 			}
 			got := append([]*meta.Block{first}, stream.Blocks...)
 

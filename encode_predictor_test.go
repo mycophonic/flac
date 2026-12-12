@@ -31,10 +31,8 @@ func writeMono16(t *testing.T, sub *frame.Subframe) error {
 	enc.EnablePredictionAnalysis(false)
 
 	f := &frame.Frame{
-		Header: frame.Header{
-			HasFixedBlockSize: true, BlockSize: 16, SampleRate: 44100,
-			Channels: frame.ChannelsMono, BitsPerSample: 16,
-		},
+		HasFixedBlockSize: true, BlockSize: 16, SampleRate: 44100,
+		Channels: frame.ChannelsMono, BitsPerSample: 16,
 		Subframes: []*frame.Subframe{sub},
 	}
 
@@ -196,10 +194,8 @@ func TestWriteFrame_WritesAnEscapedPartition(t *testing.T) {
 	}
 
 	f := &frame.Frame{
-		Header: frame.Header{
-			HasFixedBlockSize: true, BlockSize: 16, SampleRate: 44100,
-			Channels: frame.ChannelsMono, BitsPerSample: 16,
-		},
+		HasFixedBlockSize: true, BlockSize: 16, SampleRate: 44100,
+		Channels: frame.ChannelsMono, BitsPerSample: 16,
 		Subframes: []*frame.Subframe{{SubHeader: sub, NSamples: 16, Samples: ramp16()}},
 	}
 

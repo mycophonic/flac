@@ -68,17 +68,15 @@ func writeMatrixStreamAtRate(
 		subframes := make([]*frame.Subframe, c.channels)
 		for ch := range subframes {
 			subframes[ch] = &frame.Subframe{
-				SubHeader: frame.SubHeader{Pred: frame.PredVerbatim},
-				Samples:   append([]int32(nil), block[ch]...),
-				NSamples:  k,
+				Pred:     frame.PredVerbatim,
+				Samples:  append([]int32(nil), block[ch]...),
+				NSamples: k,
 			}
 		}
 
 		f := &frame.Frame{
-			Header: frame.Header{
-				HasFixedBlockSize: true, BlockSize: uint16(k), SampleRate: uint32(rate),
-				Channels: c.assignment, BitsPerSample: uint8(c.bps),
-			},
+			HasFixedBlockSize: true, BlockSize: uint16(k), SampleRate: uint32(rate),
+			Channels: c.assignment, BitsPerSample: uint8(c.bps),
 			Subframes: subframes,
 		}
 
