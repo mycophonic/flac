@@ -144,17 +144,15 @@ func TestEncoderAgainstTheReference(t *testing.T) {
 						subframes := make([]*frame.Subframe, v.channels)
 						for c := range subframes {
 							subframes[c] = &frame.Subframe{
-								SubHeader: frame.SubHeader{Pred: frame.PredVerbatim},
-								Samples:   append([]int32(nil), block[c]...),
-								NSamples:  blockSize,
+								Pred:     frame.PredVerbatim,
+								Samples:  append([]int32(nil), block[c]...),
+								NSamples: blockSize,
 							}
 						}
 
 						f := &frame.Frame{
-							Header: frame.Header{
-								HasFixedBlockSize: true, BlockSize: uint16(blockSize), SampleRate: 48000,
-								Channels: v.assignment, BitsPerSample: uint8(bps),
-							},
+							HasFixedBlockSize: true, BlockSize: uint16(blockSize), SampleRate: 48000,
+							Channels: v.assignment, BitsPerSample: uint8(bps),
 							Subframes: subframes,
 						}
 

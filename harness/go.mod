@@ -1,6 +1,6 @@
 module github.com/mycophonic/flac/harness
 
-go 1.25.8
+go 1.27.0
 
 require (
 	github.com/mewkiz/flac v1.0.14

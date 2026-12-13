@@ -18,7 +18,7 @@ func TestWriteFrame_RefusesASampleBeyondTheDepth(t *testing.T) {
 		samples := ramp16()
 		samples[3] = bad
 
-		sub := &frame.Subframe{SubHeader: frame.SubHeader{Pred: frame.PredVerbatim}, NSamples: 16, Samples: samples}
+		sub := &frame.Subframe{Pred: frame.PredVerbatim, NSamples: 16, Samples: samples}
 
 		err := writeMono16(t, sub)
 		if err == nil || errors.Is(err, io.EOF) {
@@ -30,7 +30,7 @@ func TestWriteFrame_RefusesASampleBeyondTheDepth(t *testing.T) {
 	samples := ramp16()
 	samples[0], samples[1] = -32768, 32767
 
-	sub := &frame.Subframe{SubHeader: frame.SubHeader{Pred: frame.PredVerbatim}, NSamples: 16, Samples: samples}
+	sub := &frame.Subframe{Pred: frame.PredVerbatim, NSamples: 16, Samples: samples}
 	if err := writeMono16(t, sub); err != nil {
 		t.Fatalf("WriteFrame refused the 16-bit extremes: %v", err)
 	}

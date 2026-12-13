@@ -1,3 +1,3 @@
 module github.com/mycophonic/flac
 
-go 1.25.8
+go 1.27.0

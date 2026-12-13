@@ -34,14 +34,12 @@ func TestSampleRateIsHeldToStreamInfo(t *testing.T) {
 	enc.EnablePredictionAnalysis(false)
 
 	f := &frame.Frame{
-		Header: frame.Header{
-			HasFixedBlockSize: true, BlockSize: 16, SampleRate: 32000,
-			Channels: frame.ChannelsMono, BitsPerSample: 16,
-		},
+		HasFixedBlockSize: true, BlockSize: 16, SampleRate: 32000,
+		Channels: frame.ChannelsMono, BitsPerSample: 16,
 		Subframes: []*frame.Subframe{{
-			SubHeader: frame.SubHeader{Pred: frame.PredVerbatim},
-			NSamples:  16,
-			Samples:   make([]int32, 16),
+			Pred:     frame.PredVerbatim,
+			NSamples: 16,
+			Samples:  make([]int32, 16),
 		}},
 	}
 
