@@ -54,7 +54,7 @@ use one:
 | [flac.js](https://github.com/audiocogs/flac.js) | JavaScript | 551 stars | | ported from ffmpeg, for Aurora.js; inactive since 2016. LGPL. |
 | [FLAC-library-Java](https://github.com/nayuki/FLAC-library-Java), and the [simple implementation](https://www.nayuki.io/page/simple-flac-implementation) | Java, Python | 85 stars | | Project Nayuki's: 4 to 32 bits, seeking, CRC and MD5 checks; the simple decoder is a few hundred lines, written for clarity. [micro-flac](https://github.com/esphome-libs/micro-flac) and [flacat](https://github.com/tpunix/flacat) (C) are derived from it. LGPL-3.0 (the Java library). |
 | [libfoxenflac](https://github.com/astoeckel/libfoxenflac) | C | 84 stars | | small, allocates nothing |
-| [jFLAC](https://repo1.maven.org/maven2/org/jflac/jflac-codec/) and [JustFLAC](https://github.com/drogatkin/JustFLAC) | Java | jFLAC on Maven, last released 2017; JustFLAC 23 stars | | a port of libFLAC's code; JustFLAC is the fork that adds 24-bit/192 kHz. LGPL. |
+| [jFLAC](https://github.com/nguillaumin/jflac) and [JustFLAC](https://github.com/drogatkin/JustFLAC) | Java | jFLAC on Maven, last released 2017; JustFLAC 23 stars | | a port of libFLAC's code; JustFLAC is the fork that adds 24-bit/192 kHz. LGPL. |
 | [micro-flac](https://github.com/esphome-libs/micro-flac) | C++, Xtensa assembly | ESPHome's FLAC decoder | | Nayuki-derived; native FLAC and Ogg FLAC; multiply-accumulate LPC on ESP32 and ESP32-S3 |
 | [eaburns/flac](https://github.com/eaburns/flac) | Go | 95 stars | | inactive since 2017. MIT. |
 | [tphakala/go-flac](https://github.com/tphakala/go-flac) | Go | new | | an independent decoder and encoder. MIT. |
