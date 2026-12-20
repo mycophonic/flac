@@ -1,0 +1,11 @@
+description: "A FLAC decoder and encoder in pure Go with no dependencies. A fork of mewkiz/flac that reads 32-bit streams, refuses what the format forbids, seeks to the right frame, and decodes faster."
+topics:
+  - audio
+  - codec
+  - decoder
+  - encoder
+  - flac
+  - fork
+  - go
+  - golang
+  - pure-go
